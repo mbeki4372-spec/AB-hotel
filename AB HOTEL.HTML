@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AB Hotel | Royal Gold Luxury Aleta Wondo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Playfair Display', 'Segoe UI', serif; }
+    
+    body { 
+      background: linear-gradient(180deg, #120e07 0%, #291d09 50%, #120e07 100%);
+      color: #fef3c7; 
+      line-height: 1.6; 
+    }
+
+    header { 
+      display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; 
+      background: rgba(18, 14, 7, 0.85); backdrop-filter: blur(8px); 
+      position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #d97706; 
+      box-shadow: 0 4px 25px rgba(217, 119, 6, 0.3);
+    }
+    .logo { font-size: 28px; font-weight: 900; color: #fbbf24; letter-spacing: 3px; }
+    .phone-contact { 
+      color: #fef3c7; font-weight: 700; font-size: 15px; border: 1px solid #d97706; 
+      padding: 8px 16px; border-radius: 20px; text-decoration: none; display: flex; align-items: center; gap: 6px;
+    }
+
+    .hero { 
+      position: relative;
+      height: 85vh;
+      min-height: 550px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 50%; left: 50%;
+      min-width: 100%; min-height: 100%;
+      width: auto; height: auto;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      padding: 0 20px;
+    }
+
+    .hero h1 { font-size: 52px; margin-bottom: 15px; font-weight: 900; color: #ffffff; text-shadow: 0 4px 15px rgba(0,0,0,0.9); }
+    .hero p { font-size: 22px; margin-bottom: 30px; color: #fef3c7; max-width: 700px; margin-left: auto; margin-right: auto; text-shadow: 0 2px 10px rgba(0,0,0,0.9); }
+    
+    .btn-main { 
+      background: linear-gradient(135deg, #fbbf24, #b45309); 
+      color: #000000; padding: 16px 40px; border-radius: 35px; font-weight: 900; 
+      text-decoration: none; border: none; cursor: pointer; transition: all 0.3s ease; 
+      display: inline-block; box-shadow: 0 5px 25px rgba(251, 191, 36, 0.6);
+      font-size: 16px; letter-spacing: 1px; text-align: center;
+    }
+    .btn-main:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(251, 191, 36, 0.9); background: linear-gradient(135deg, #ffffff, #f59e0b); }
+
+    .booking-container { 
+      background: rgba(35, 24, 10, 0.95); max-width: 1000px; margin: -60px auto 60px; padding: 35px; 
+      border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.8); position: relative; 
+      z-index: 10; border: 2px solid #fbbf24; backdrop-filter: blur(10px);
+    }
+    .booking-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; align-items: end; }
+    .booking-form label { font-size: 13px; font-weight: 800; color: #fbbf24; display: block; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+    .booking-form input, .booking-form select { 
+      width: 100%; padding: 14px; background: #120e07; color: #fff; 
+      border: 1px solid #d97706; border-radius: 10px; outline: none; font-weight: 600;
+    }
+
+    .btn-action-group { display: flex; gap: 10px; }
+
+    .section-title-container { text-align: center; margin: 70px 0 40px; }
+    .section-subtitle { color: #fbbf24; font-size: 15px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+    .section-title { font-size: 38px; color: #ffffff; font-weight: 900; }
+ .category-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+      gap: 30px; 
+      padding: 0 8% 60px; 
+    }
+    .category-card { 
+      background: #1c150b; 
+      border-radius: 20px; 
+      overflow: hidden; 
+      border: 1px solid #b45309; 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .category-card:hover { 
+      transform: translateY(-8px); 
+      border-color: #fbbf24; 
+      box-shadow: 0 15px 35px rgba(251, 191, 36, 0.3); 
+    }
+    .category-video-wrapper {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #000;
+      overflow: hidden;
+    }
+    .category-video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .category-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .category-title { font-size: 24px; color: #fbbf24; font-weight: 800; margin-bottom: 5px; }
+    .category-price { font-size: 18px; color: #34d399; font-weight: 900; margin-bottom: 10px; }
+    .category-desc { color: #d1d5db; font-size: 15px; margin-bottom: 20px; }
+
+    /* MODAL POPUP STYLES */
+    .modal {
+      display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-content {
+      background: #1c150b; border: 2px solid #fbbf24; border-radius: 20px;
+      max-width: 500px; width: 100%; padding: 30px; position: relative;
+      box-shadow: 0 20px 50px rgba(251, 191, 36, 0.4); color: #fef3c7;
+    }
+    .close-modal {
+      position: absolute; right: 20px; top: 15px; font-size: 28px; font-weight: bold;
+      color: #fbbf24; cursor: pointer;
+    }
+    .modal-list { margin: 15px 0; padding-left: 20px; }
+    .modal-list li { margin-bottom: 8px; }
+
+    footer { background: #0a0804; color: #9ca3af; text-align: center; padding: 40px 20px; border-top: 3px solid #d97706; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">👑 AB HOTEL</div>
+    <a href="tel:+251951211491" class="phone-contact">📞 Front Desk: +251 951 211 491</a>
+  </header>
+
+  <!-- HERO SECTION WITH BACKGROUND VIDEO -->
+  <section class="hero">
+    <video class="hero-video" autoplay loop muted playsinline>
+      <source src="doc_2026-08-03_18-58-43.mp4" type="video/mp4">
+    </video>
+    
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1>Welcome to AB Hotel</h1>
+      <p>Experience true royalty, golden comfort, and world-class Ethiopian hospitality in Aleta Wondo.</p>
+      <button class="btn-main" onclick="document.getElementById('bookingSection').scrollIntoView({behavior: 'smooth'})">Reserve Your Stay ➔</button>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM WITH DIRECT PHONE & WHATSAPP CONNECT -->
+  <div class="booking-container" id="bookingSection">
+    <form class="booking-form" onsubmit="event.preventDefault();">
+      <div>
+        <label>Check-In Date</label>
+        <input type="date" id="checkInDate" required>
+      </div>
+      <div>
+        <label>Check-Out Date</label>
+        <input type="date" id="checkOutDate" required>
+      </div>
+      <div>
+        <label>Service Category</label>
+        <select id="serviceCategory">
+          <option value="Caffè & Restaurant">Caffè & Restaurant</option>
+          <option value="Luxury Bedrooms (1000 Birr/night)">Luxury Bedrooms (1000 Birr)</option>
+          <option value="Event Hall Rental">Event Hall Rental</option>
+        </select>
+      </div>
+      <div class="btn-action-group">
+<button type="button" onclick="sendWhatsAppBooking()" class="btn-main" style="width: 100%; border-radius: 10px; padding: 14px 10px; background: #25D366; color: #fff; font-size: 14px;">
+          💬 WhatsApp
+        </button>
+        <a href="tel:+251951211491" class="btn-main" style="width: 100%; border-radius: 10px; padding: 14px 10px; background: #d97706; color: #fff; font-size: 14px;">
+          📞 Call Desk
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- HOTEL CATEGORIES SECTION -->
+  <div class="section-title-container">
+    <p class="section-subtitle">Our Premier Services</p>
+    <h2 class="section-title">Explore AB Hotel</h2>
+  </div>
+
+  <div class="category-grid">
+    
+    <!-- CATEGORY 1: CAFFE & RESTAURANT -->
+    <div class="category-card">
+      <div class="category-video-wrapper">
+        <video autoplay loop muted playsinline>
+          <source src="doc_2026-08-03_20-22-36.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="category-info">
+        <div>
+          <h3 class="category-title">☕ 1. Caffè & Restaurant</h3>
+          <p class="category-desc">Enjoy premium Ethiopian organic coffee, fresh juices, traditional dishes, and gourmet fast food served daily.</p>
+        </div>
+        <button class="btn-main" onclick="openModal('caffeModal')" style="padding: 10px 24px; font-size: 14px; width: 100%;">View Caffè Details ➔</button>
+      </div>
+    </div>
+
+    <!-- CATEGORY 2: LUXURY BEDROOMS -->
+    <div class="category-card">
+      <div class="category-video-wrapper">
+        <video autoplay loop muted playsinline>
+          <source src="video_2026-08-03_19-48-17.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="category-info">
+        <div>
+          <h3 class="category-title">🛏️ 2. Luxury Bedrooms</h3>
+          <p class="category-price">💵 Price: 1,000 ETB / Night</p>
+          <p class="category-desc">Rest in premium comfortable beds with hot water showers, private workspace, clean rooms, and fast Wi-Fi access.</p>
+        </div>
+        <button class="btn-main" onclick="openModal('roomModal')" style="padding: 10px 24px; font-size: 14px; width: 100%;">Explore Room Specs ➔</button>
+      </div>
+    </div>
+
+    <!-- CATEGORY 3: HALL RENTAL -->
+    <div class="category-card">
+      <div class="category-video-wrapper">
+        <video autoplay loop muted playsinline>
+          <source src="doc_2026-08-03_20-08-39.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="category-info">
+        <div>
+          <h3 class="category-title">🏛️ 3. Hall Rental</h3>
+          <p class="category-desc">Host weddings, business conferences, meetings, and special celebrations in our spacious hall equipped with sound and lighting.</p>
+        </div>
+        <button class="btn-main" onclick="openModal('hallModal')" style="padding: 10px 24px; font-size: 14px; width: 100%;">View Hall Details ➔</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- POPUP MODALS FOR EXPLORE BUTTONS -->
+  <div id="caffeModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('caffeModal')">&times;</span>
+      <h2 style="color: #fbbf24; margin-bottom: 10px;">☕ Caffè & Restaurant Details</h2>
+      <p>Our restaurant offers freshly prepared Ethiopian traditional food and modern breakfast choices.</p>
+      <ul class="modal-list">
+        <li>✨ Authentic Ethiopian Coffee Ceremony</li>
+        <li>✨ Fresh Natural Juices & Pastries</li>
+        <li>✨ Full Breakfast, Lunch & Dinner Menu</li>
+        <li>✨ Cozy indoor seating with speed service</li>
+      </ul>
+      <button class="btn-main" onclick="closeModal('caffeModal'); sendWhatsAppBooking();" style="width: 100%; background: #25D366; color: #fff;">Order / Reserve via WhatsApp</button>
+    </div>
+  </div>
+ <div id="roomModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('roomModal')">&times;</span>
+      <h2 style="color: #fbbf24; margin-bottom: 5px;">🛏️ Bedroom Details</h2>
+      <h3 style="color: #34d399; margin-bottom: 15px;">Rate: 1,000 Birr per Night</h3>
+      <p>Each luxury bedroom is tailored for maximum relaxation and privacy in Aleta Wondo.</p>
+      <ul class="modal-list">
+        <li>✨ Comfortable Bed with Fresh Linen</li>
+        <li>✨ Private Bathroom with Hot Shower</li>
+        <li>✨ High-Speed Wi-Fi & TV</li>
+        <li>✨ 24/7 Security & Room Service</li>
+      </ul>
+      <button class="btn-main" onclick="closeModal('roomModal'); document.getElementById('bookingSection').scrollIntoView({behavior: 'smooth'})" style="width: 100%;">Book Room for 1,000 Birr</button>
+    </div>
+  </div>
+
+  <div id="hallModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('hallModal')">&times;</span>
+      <h2 style="color: #fbbf24; margin-bottom: 10px;">🏛️ Event Hall Rental Details</h2>
+      <p>A multi-purpose hall fully customized for events, gatherings, and official meetings.</p>
+      <ul class="modal-list">
+        <li>✨ Large Seating Capacity with Flexible Arrangements</li>
+        <li>✨ High Quality Sound System & Microphones</li>
+        <li>✨ Catering Support directly from our Restaurant</li>
+        <li>✨ Dedicated Event Staff</li>
+      </ul>
+      <button class="btn-main" onclick="closeModal('hallModal'); sendWhatsAppBooking();" style="width: 100%; background: #25D366; color: #fff;">Inquire Hall Availability</button>
+    </div>
+  </div>
+
+  <!-- LOCATION & MAP SECTION -->
+  <div class="section-title-container">
+    <p class="section-subtitle">Find Us Easily</p>
+    <h2 class="section-title">Our Location</h2>
+  </div>
+
+  <div style="max-width: 1000px; margin: 0 auto 70px; padding: 0 20px;">
+    <div style="border-radius: 20px; overflow: hidden; border: 2px solid #fbbf24; box-shadow: 0 10px 30px rgba(251, 191, 36, 0.2);">
+      <iframe 
+        src="https://maps.google.com/maps?q=JC3F%2B95J%20Aleta%20Wondo&t=&z=17&ie=UTF8&iwloc=&output=embed" 
+        width="100%" 
+        height="380" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy">
+      </iframe>
+    </div>
+    <div style="text-align: center; margin-top: 15px; color: #fbbf24; font-weight: 700;">
+      📍 AB Hotel, Aleta Wondo, Sidama Region, Ethiopia
+    </div>
+  </div>
+
+  <footer>
+    <p style="color: #fbbf24; font-weight: bold; margin-bottom: 5px;">👑 AB HOTEL ALETA WONDO</p>
+    <p>© 2026 AB Hotel Building. Direct Contact: +251 951 211 491</p>
+  </footer>
+
+  <script>
+    const PHONE_NUMBER = "251951211491";
+
+    function sendWhatsAppBooking() {
+      const checkIn = document.getElementById('checkInDate').value;
+      const checkOut = document.getElementById('checkOutDate').value;
+      const service = document.getElementById('serviceCategory').value;
+      
+      let message = Hello AB Hotel Aleta Wondo! I would like to inquire about:\n- Service: ${service};
+      if (checkIn && checkOut) {
+        message += \n- Check-In: ${checkIn}\n- Check-Out: ${checkOut};
+      }
+      
+      const whatsappUrl = https://api.whatsapp.com/send?phone=${PHONE_NUMBER}&text=${encodeURIComponent(message)};
+      window.open(whatsappUrl, '_blank');
+    }
+
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'flex';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+      }
+    };
+  </script>
+
+</body>
+</html>
